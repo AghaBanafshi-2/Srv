@@ -35,7 +35,7 @@ jobs:
         env:
           BALE_BOT_TOKEN: ${{ secrets.BALE_BOT_TOKEN }}
         run: |
-          timeout --signal=INT --kill-after=10s 240s python -u application.py
+          timeout --preserve-status --signal=INT --kill-after=10s 240s python -u application.py
 
       - name: Commit updated SQLite database
         if: always()
