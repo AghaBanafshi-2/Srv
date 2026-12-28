@@ -970,7 +970,7 @@ def handle_callback(db, cb):
     elif data == "rules":
         send_message(chat_id, RULES)
 
-# ================== حلقه اصلی (GitHub Actions) ==================
+# ================== حلقه اصلی (GitHub Actions — 5h 50m) ==================
 def main():
     db = load_db()
     offset = db.get("last_offset")
@@ -978,7 +978,7 @@ def main():
     print(f"📊 {len(db['users'])} کاربر، {len(db['groups'])} گروه")
 
     start = time.time()
-    MAX_RUN = 280
+    MAX_RUN = 5 * 3600 + 50 * 60   # ۵ ساعت و ۵۰ دقیقه = ۲۱۰۰۰ ثانیه
 
     while time.time() - start < MAX_RUN:
         try:
@@ -1003,3 +1003,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+    # Bale = @ShirPBot 
